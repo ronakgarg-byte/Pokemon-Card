@@ -1,9 +1,11 @@
-   .card {
+
+.card {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 40px;
     padding: 40px;
 }
+
 .flip-card {
     background-color: transparent;
     width: 220px;
@@ -64,13 +66,8 @@
 .flip-card-back p {
     text-transform: capitalize;
 }
-#load{
-    margin-top: 30px;
-    position: fixed;
-    bottom: 0;
-    right: 0;
-    /* place-items: left; */
-}
+
+/* Loader */
 .loader {
     display: none;
     justify-content: center;
@@ -86,21 +83,41 @@
     background-color: white;
     padding: 12px 18px;
     border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
     z-index: 1000;
+
+    animation: pulse 1s ease-in-out infinite alternate;
 }
 
+/* Rotating Spinner */
 .loader::before {
     content: "";
     width: 25px;
     height: 25px;
     border: 4px solid lightgray;
-    border-top: 4px solid blue;
+    border-top: 4px solid #3498db;
     border-radius: 50%;
-    animation: spin 0.7s ease-in-out infinite;
+    animation: spin 0.7s linear infinite;
 }
+
+/* Spinner Animation */
 @keyframes spin {
-    100% {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
         transform: rotate(360deg);
+    }
+}
+
+/* Text Animation */
+@keyframes pulse {
+    from {
+        opacity: 0.5;
+    }
+
+    to {
+        opacity: 1;
     }
 }
