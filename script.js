@@ -219,6 +219,7 @@
 let Card = document.querySelector('.card');
 let filterType = document.querySelector('#filterType');
 let searchPokemon = document.querySelector('#searchPokemon');
+let loader = document.querySelector('.loader');
 
 let pokemonDataArray = [];
 let limit = 20;
@@ -256,6 +257,7 @@ async function getPokemon(url) {
     }
 
     isLoading = true;
+    loader.style.display = "flex";
 
     try {
 
@@ -284,6 +286,7 @@ async function getPokemon(url) {
     } finally {
 
         isLoading = false;
+        loader.style.display = "none";
 
     }
 
